@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Armature BOTW" />
+  <meta name="theme-color" content="#0b1320" />
+  <title>BOTW • Guida Posizione Armature</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --bg-elevated: #111c2f;
+      --card: #142238;
+      --card-hover: #192b46;
+      --border: #233857;
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --sheikah: #38bdf8;
+      --sheikah-soft: rgba(56, 189, 248, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --dlc: #c084fc;
+      --dlc-soft: rgba(192, 132, 252, 0.15);
+      --danger: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Sfondo stile Tavoletta Sheikah con pattern discreto */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.10), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(234, 179, 8, 0.06), transparent 40%),
+        linear-gradient(180deg, #0b1320 0%, #09101c 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header fisso con progresso globale */
+    header.app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 19, 32, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sheikah-eye {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--sheikah-soft);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--sheikah);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .progress-stats {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .progress-count {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .progress-pct {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0f1b2e;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sheikah), #7dd3fc 65%, var(--gold));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Container principale */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 14px calc(36px + var(--safe-bottom));
+    }
+
+    /* Pannello ricerca e filtri */
+    .controls {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--sheikah);
+      pointer-events: none;
+      display: flex;
+    }
+
+    #searchInput {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 40px 12px 40px;
+      font-size: 16px; /* Previene zoom automatico su iOS Safari */
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #searchInput::placeholder {
+      color: var(--text-dim);
+    }
+
+    #searchInput:focus {
+      border-color: var(--sheikah);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .clear-search.visible {
+      display: flex;
+    }
+
+    /* Chip filtri */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--sheikah-soft);
+      color: #fff;
+      border-color: var(--sheikah);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+    }
+
+    .chip.dlc-chip.active {
+      background: var(--dlc-soft);
+      border-color: var(--dlc);
+      color: #f3e8ff;
+    }
+
+    /* Riga filtri secondari */
+    .sub-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .sub-controls {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        align-items: center;
+      }
+    }
+
+    select.region-select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    select.region-select:focus {
+      border-color: var(--sheikah);
+    }
+
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: #fef08a;
+    }
+
+    .toggle-btn.dlc-toggle.active {
+      border-color: var(--dlc);
+      background: var(--dlc-soft);
+      color: #e9d5ff;
+    }
+
+    .toggle-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-dim);
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active .toggle-dot {
+      border-color: currentColor;
+      background: currentColor;
+      box-shadow: inset 0 0 0 3px var(--bg);
+    }
+
+    /* Info risultati */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--sheikah);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    /* Lista card Set di Armatura */
+    .sets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .set-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .set-card.completed {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .set-card.is-dlc {
+      border-color: rgba(192, 132, 252, 0.35);
+    }
+
+    .set-header {
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .set-title-wrap {
+      min-width: 0;
+    }
+
+    .set-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .set-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .set-count-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--sheikah);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .set-card.completed .set-count-badge {
+      background: var(--success-soft);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .set-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .set-meta strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Singolo pezzo */
+    .pieces-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .piece-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.18s ease, opacity 0.18s ease;
+      cursor: pointer;
+    }
+
+    .piece-item:last-child {
+      border-bottom: none;
+    }
+
+    .piece-item:active {
+      background: var(--card-hover);
+    }
+
+    .piece-item.checked {
+      background: rgba(34, 197, 94, 0.05);
+    }
+
+    .piece-item.checked .piece-name {
+      color: #86efac;
+      text-decoration: line-through;
+      text-decoration-color: rgba(134, 239, 172, 0.5);
+    }
+
+    .piece-item.checked .piece-desc {
+      opacity: 0.72;
+    }
+
+    /* Checkbox custom grande per il tocco */
+    .checkbox-wrap {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .checkbox-wrap input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .checkmark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid #3b557a;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-wrap input:checked + .checkmark {
+      background: var(--sheikah);
+      border-color: var(--sheikah);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .checkmark svg {
+      width: 16px;
+      height: 16px;
+      stroke: #081220;
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.18s ease;
+    }
+
+    .checkbox-wrap input:checked + .checkmark svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .piece-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .piece-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 5px;
+    }
+
+    .piece-slot {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .piece-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+
+    .badge-shop {
+      background: var(--gold-soft);
+      color: #fde047;
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .badge-shrine {
+      background: var(--sheikah-soft);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-chest {
+      background: rgba(251, 146, 60, 0.14);
+      color: #fdba74;
+      border-color: rgba(251, 146, 60, 0.35);
+    }
+
+    .badge-quest {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .badge-dlc {
+      background: var(--dlc-soft);
+      color: #e9d5ff;
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    .badge-region {
+      background: rgba(148, 163, 184, 0.12);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+
+    .piece-location {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .piece-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 8px 0 6px;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    footer {
+      max-width: 920px;
+      margin: 26px auto 0;
+      padding: 0 14px calc(24px + var(--safe-bottom));
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn-subtle {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-subtle.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="sheikah-eye" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M2.5 12C5.2 7.5 8.5 5.5 12 5.5C15.5 5.5 18.8 7.5 21.5 12C18.8 16.5 15.5 18.5 12 18.5C8.5 18.5 5.2 16.5 2.5 12Z" stroke="#38bdf8" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="2.8" fill="#38bdf8"/>
+              <path d="M12 18.5V22" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 5.5V2.5" stroke="#eab308" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">Armature di Hyrule</h1>
+            <div class="brand-sub">Tavoletta Sheikah • BOTW</div>
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-count" id="progressCount">0 / 0 pezzi ottenuti</div>
+          <div class="progress-pct" id="progressPct">0% completato</div>
+        </div>
+      </div>
+      <div class="progress-track" aria-label="Progresso raccolta armature">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Ricerca e filtri">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </span>
+        <input type="search" id="searchInput" placeholder="Cerca armatura, pezzo, regione, villaggio o sacrario..." autocomplete="off" />
+        <button class="clear-search" id="clearSearch" aria-label="Cancella ricerca">×</button>
+      </div>
+
+      <div class="chip-row" id="methodChips" role="tablist" aria-label="Metodo di ottenimento">
+        <button class="chip active" data-method="Tutte">Tutte</button>
+        <button class="chip" data-method="Negozio">🪙 Negozio</button>
+        <button class="chip" data-method="Sacrario">🔷 Sacrario</button>
+        <button class="chip" data-method="Esplorazione / Forziere">🧰 Esplorazione / Forziere</button>
+        <button class="chip" data-method="Missione (Quest)">📜 Missione (Quest)</button>
+        <button class="chip dlc-chip" data-method="DLC">✨ DLC</button>
+      </div>
+
+      <div class="sub-controls">
+        <select id="regionSelect" class="region-select" aria-label="Filtra per regione">
+          <option value="Tutte">🗺️ Tutte le regioni</option>
+        </select>
+
+        <button class="toggle-btn" id="missingToggle" type="button" aria-pressed="false">
+          <span>Solo mancanti</span>
+          <span class="toggle-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="toggle-btn dlc-toggle active" id="dlcToggle" type="button" aria-pressed="true">
+          <span>Mostra DLC</span>
+          <span class="toggle-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="resultsSummary">Caricamento database...</span>
+      <button class="reset-link" id="resetFiltersBtn" type="button">Azzera filtri</button>
+    </div>
+
+    <section class="sets-grid" id="setsContainer"></section>
+  </main>
+
+  <footer>
+    <div class="footer-actions">
+      <button class="btn-subtle danger" id="resetProgressBtn" type="button">Azzera progressi salvati</button>
+    </div>
+    <div>I tuoi progressi vengono salvati automaticamente sul dispositivo (offline / GitHub Pages ready).</div>
+    <div style="margin-top:4px; opacity:0.8;">Nota: i set classici Amiibo (es. Crepuscolo, Tempo, Cielo, Vento) non sono inclusi nel conteggio base.</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "botw_armature_tracker_v1";
+
+    // Database completo in italiano
+    const ARMOR_SETS = [
+      {
+        id: "campione",
+        name: "Tunica del Campione",
+        effect: "Mostra i PV numerici dei nemici",
+        bonus: "Pezzo singolo (nessun bonus set)",
+        dlc: false,
+        pieces: [
+          {
+            id: "campione_petto",
+            slot: "Petto",
+            name: "Tunica del Campione",
+            method: "Missione (Quest)",
+            badge: "Quest • Ricordi",
+            region: "Necluda",
+            location: "Villaggio Calbarico (Casa di Impa)",
+            desc: "Trova almeno 1 ricordo fotografico della quest 'I ricordi perduti' e torna a parlare con Impa al Villaggio Calbarico."
+          }
+        ]
+      },
+      {
+        id: "hylia",
+        name: "Set Hylia",
+        effect: "Nessun effetto speciale (buona difesa iniziale)",
+        bonus: "Nessuno",
+        dlc: false,
+        pieces: [
+          {
+            id: "hylia_testa",
+            slot: "Testa",
+            name: "Cappuccio Hylia",
+            method: "Negozio",
+            badge: "Negozio • 60 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico / Villaggio Finterra",
+            desc: "Acquistabile nella sartoria 'Vestiti al Vento' a Finterra o nel negozio 'Abbigliamento Calbarico'."
+          },
+          {
+            id: "hylia_petto",
+            slot: "Petto",
+            name: "Tunica Hylia",
+            method: "Negozio",
+            badge: "Negozio • 120 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico / Villaggio Finterra",
+            desc: "In vendita nella sartoria del Villaggio Calbarico o del Villaggio Finterra."
+          },
+          {
+            id: "hylia_gambe",
+            slot: "Gambe",
+            name: "Pantaloni Hylia",
+            method: "Negozio",
+            badge: "Negozio • 90 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico / Villaggio Finterra",
+            desc: "In vendita a Calbarico e Finterra. Disponibili anche nello shop di Faron/Isola."
+          }
+        ]
+      },
+      {
+        id: "soldato",
+        name: "Set del Soldato",
+        effect: "Alta difesa fisica",
+        bonus: "Nessuno",
+        dlc: false,
+        pieces: [
+          {
+            id: "soldato_testa",
+            slot: "Testa",
+            name: "Elmo del Soldato",
+            method: "Negozio",
+            badge: "Negozio • 180 Rupie",
+            region: "Necluda",
+            location: "Villaggio Finterra (Sartoria Vestiti al Vento)",
+            desc: "In vendita nella sartoria del Villaggio Finterra, sulla destra della strada principale."
+          },
+          {
+            id: "soldato_petto",
+            slot: "Petto",
+            name: "Corazza del Soldato",
+            method: "Negozio",
+            badge: "Negozio • 250 Rupie",
+            region: "Necluda",
+            location: "Villaggio Finterra (Sartoria Vestiti al Vento)",
+            desc: "Ottima armatura difensiva per inizio e metà gioco. Acquistabile a Finterra."
+          },
+          {
+            id: "soldato_gambe",
+            slot: "Gambe",
+            name: "Schinieri del Soldato",
+            method: "Negozio",
+            badge: "Negozio • 180 Rupie",
+            region: "Necluda",
+            location: "Villaggio Finterra (Sartoria Vestiti al Vento)",
+            desc: "In vendita insieme al resto del set presso la sartoria di Finterra."
+          }
+        ]
+      },
+      {
+        id: "sheikah",
+        name: "Set Sheikah (Furtività)",
+        effect: "Furtività aumentata (rumore ridotto)",
+        bonus: "Velocità notturna aumentata (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "sheikah_testa",
+            slot: "Testa",
+            name: "Maschera Sheikah",
+            method: "Negozio",
+            badge: "Negozio • 500 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico (Sartoria)",
+            desc: "Acquistabile nella bottega d'abbigliamento nel centro del Villaggio Calbarico."
+          },
+          {
+            id: "sheikah_petto",
+            slot: "Petto",
+            name: "Tuta Sheikah",
+            method: "Negozio",
+            badge: "Negozio • 700 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico (Sartoria)",
+            desc: "In vendita nella sartoria del Villaggio Calbarico. Perfetta per catturare insetti e cogliere di sorpresa i nemici."
+          },
+          {
+            id: "sheikah_gambe",
+            slot: "Gambe",
+            name: "Calzamaglia Sheikah",
+            method: "Negozio",
+            badge: "Negozio • 600 Rupie",
+            region: "Necluda",
+            location: "Villaggio Calbarico (Sartoria)",
+            desc: "Completa il set stealth acquistandola al Villaggio Calbarico."
+          }
+        ]
+      },
+      {
+        id: "scalata",
+        name: "Set da Scalata",
+        effect: "Velocità di scalata aumentata",
+        bonus: "Meno vigore consumato nei salti in scalata (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "scalata_testa",
+            slot: "Testa",
+            name: "Bandana da Scalata",
+            method: "Sacrario",
+            badge: "Sacrario • Ree Dahee",
+            region: "Necluda",
+            location: "Sacrario di Ree Dahee (Picchi Gemelli)",
+            desc: "Nel canyon tra i Picchi Gemelli. Il forziere si trova sul lato destro della sala finale usando l'interruttore a pavimento."
+          },
+          {
+            id: "scalata_petto",
+            slot: "Petto",
+            name: "Maglia da Scalata",
+            method: "Sacrario",
+            badge: "Sacrario • Chaas Qeta",
+            region: "Necluda",
+            location: "Sacrario di Chaas Qeta (Isola di Tenoko)",
+            desc: "Su un'isoletta a sud-est del Villaggio Finterra. Sconfiggi il Guardiano Esploratore IV (Prova di forza ardua)."
+          },
+          {
+            id: "scalata_gambe",
+            slot: "Gambe",
+            name: "Pantaloni da Scalata",
+            method: "Sacrario",
+            badge: "Sacrario • Tahno O'ah",
+            region: "Necluda",
+            location: "Sacrario di Tahno O'ah (Monte Lanayru)",
+            desc: "Sul versante orientale del Monte Lanayru. Trova il muro di rocce frantumabili per aprire il sacrario segreto (Benedizione)."
+          }
+        ]
+      },
+      {
+        id: "zora",
+        name: "Set Zora",
+        effect: "Velocità di nuoto e risalita cascate",
+        bonus: "Meno vigore nello scatto in nuoto (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "zora_testa",
+            slot: "Testa",
+            name: "Elmo Zora",
+            method: "Esplorazione / Forziere",
+            badge: "Forziere • Lago Toto",
+            region: "Terre degli Zora",
+            location: "Lago Toto (rovine a nord del Villaggio Zora)",
+            desc: "Usa il Calamite (Magnesis) per estrarre un forziere metallico sommerso vicino alle rovine del Lago Toto."
+          },
+          {
+            id: "zora_petto",
+            slot: "Petto",
+            name: "Corazza Zora",
+            method: "Missione (Quest)",
+            badge: "Storia Principale",
+            region: "Terre degli Zora",
+            location: "Villaggio Zora (Re Dorephan)",
+            desc: "Te la consegna automaticamente Re Dorephan durante la missione principale del colosso sacro Vah Ruta."
+          },
+          {
+            id: "zora_gambe",
+            slot: "Gambe",
+            name: "Schinieri Zora",
+            method: "Missione (Quest)",
+            badge: "Quest • Safari al Linceo",
+            region: "Terre degli Zora",
+            location: "Villaggio Zora (Laera / Monte Tuono)",
+            desc: "Completa la missione secondaria 'Safari fotografico al Linceo' fotografando il Linceo sul Monte Tuono."
+          }
+        ]
+      },
+      {
+        id: "deserto",
+        name: "Set del Deserto (Voe)",
+        effect: "Resistenza al caldo",
+        bonus: "Immunità al congelamento (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "deserto_testa",
+            slot: "Testa",
+            name: "Fazzoletto del Deserto",
+            method: "Negozio",
+            badge: "Negozio • 450 Rupie",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo / Villaggio Daccapo",
+            desc: "In vendita nel Club Segreto alla Cittadella Gerudo (password: S·M·E·D) oppure da Grante al Villaggio Daccapo."
+          },
+          {
+            id: "deserto_petto",
+            slot: "Petto",
+            name: "Spallacci del Deserto",
+            method: "Negozio",
+            badge: "Negozio • 1300 Rupie",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo / Villaggio Daccapo",
+            desc: "Disponibile nel Club Segreto Gerudo o acquistabile da Grante dopo aver completato la quest del Villaggio Daccapo."
+          },
+          {
+            id: "deserto_gambe",
+            slot: "Gambe",
+            name: "Pantaloni del Deserto",
+            method: "Negozio",
+            badge: "Negozio • 650 Rupie",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo / Villaggio Daccapo",
+            desc: "Acquistabile nel Club Segreto Gerudo o presso il mercante Grante a Villaggio Daccapo (Akkala)."
+          }
+        ]
+      },
+      {
+        id: "fanciulle",
+        name: "Set delle Fanciulle (Vai)",
+        effect: "Resistenza al caldo + accesso Cittadella Gerudo",
+        bonus: "Resistenza al caldo potenziata",
+        dlc: false,
+        pieces: [
+          {
+            id: "fanciulle_testa",
+            slot: "Testa",
+            name: "Velo delle Fanciulle",
+            method: "Missione (Quest)",
+            badge: "Quest • 600 Rupie (set)",
+            region: "Deserto Gerudo",
+            location: "Bazar Arsur (tetto)",
+            desc: "Durante la quest per entrare nella Cittadella Gerudo, scala l'edificio più alto del Bazar Arsur e acquista l'intero set."
+          },
+          {
+            id: "fanciulle_petto",
+            slot: "Petto",
+            name: "Bustino delle Fanciulle",
+            method: "Missione (Quest)",
+            badge: "Quest • 600 Rupie (set)",
+            region: "Deserto Gerudo",
+            location: "Bazar Arsur (tetto)",
+            desc: "Incluso nel pacchetto venduto da Vilia sul tetto del Bazar Arsur (600 Rupie per tutti e 3 i pezzi)."
+          },
+          {
+            id: "fanciulle_gambe",
+            slot: "Gambe",
+            name: "Pantaloni delle Fanciulle",
+            method: "Missione (Quest)",
+            badge: "Quest • 600 Rupie (set)",
+            region: "Deserto Gerudo",
+            location: "Bazar Arsur (tetto)",
+            desc: "Incluso nel set venduto da Vilia sul tetto del Bazar Arsur. Indispensabile per entrare nella Cittadella."
+          }
+        ]
+      },
+      {
+        id: "rito",
+        name: "Set Rito (Piume)",
+        effect: "Resistenza al freddo",
+        bonus: "Immunità al congelamento (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "rito_testa",
+            slot: "Testa",
+            name: "Piume di Rito",
+            method: "Negozio",
+            badge: "Negozio • 1000 Rupie",
+            region: "Terre dei Rito",
+            location: "Borgo dei Rito (Sartoria del Pavone)",
+            desc: "Acquistabile nel negozio d'abbigliamento salendo le scale a spirale del Borgo dei Rito."
+          },
+          {
+            id: "rito_petto",
+            slot: "Petto",
+            name: "Tunica di Rito",
+            method: "Negozio",
+            badge: "Negozio • 600 Rupie",
+            region: "Terre dei Rito",
+            location: "Borgo dei Rito (Sartoria del Pavone)",
+            desc: "Il pezzo più economico per ottenere resistenza al freddo permanente nella regione di Hebra."
+          },
+          {
+            id: "rito_gambe",
+            slot: "Gambe",
+            name: "Pantaloni di Rito",
+            method: "Negozio",
+            badge: "Negozio • 550 Rupie",
+            region: "Terre dei Rito",
+            location: "Borgo dei Rito (Sartoria del Pavone)",
+            desc: "In vendita alla Sartoria del Pavone nel Borgo dei Rito."
+          }
+        ]
+      },
+      {
+        id: "fuoco",
+        name: "Set di Fuoco (Ignifugo)",
+        effect: "Resistenza alle fiamme (Monte Morte)",
+        bonus: "Immunità al fuoco (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "fuoco_testa",
+            slot: "Testa",
+            name: "Elmo di Fuoco",
+            method: "Negozio",
+            badge: "Negozio • 2000 Rupie",
+            region: "Monte Morte / Eldin",
+            location: "Città dei Goron (Bottega di armatura)",
+            desc: "Acquistabile solo presso il negozio di armature nella Città dei Goron."
+          },
+          {
+            id: "fuoco_petto",
+            slot: "Petto",
+            name: "Corazza di Fuoco",
+            method: "Missione (Quest)",
+            badge: "Quest gratis / 600 Rupie",
+            region: "Monte Morte / Eldin",
+            location: "Miniera Meridionale / Città dei Goron",
+            desc: "Ottienila GRATIS consegnando 10 lucertole ignifughe a Kima alla Miniera Meridionale (oppure comprala a 600 Rupie a Città Goron)."
+          },
+          {
+            id: "fuoco_gambe",
+            slot: "Gambe",
+            name: "Schinieri di Fuoco",
+            method: "Negozio",
+            badge: "Negozio • 700 Rupie",
+            region: "Monte Morte / Eldin",
+            location: "Città dei Goron (Bottega di armatura)",
+            desc: "In vendita nel negozio di armature della Città dei Goron."
+          }
+        ]
+      },
+      {
+        id: "isolante",
+        name: "Set Isolante (della Gomma)",
+        effect: "Resistenza all'elettricità",
+        bonus: "Immunità ai fulmini (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "isolante_testa",
+            slot: "Testa",
+            name: "Elmo Isolante",
+            method: "Missione (Quest)",
+            badge: "Quest • Stallaggio del Lago",
+            region: "Faron / Firone",
+            location: "Stallaggio del Lago (Simi)",
+            desc: "Completa la missione 'Il richiamo dei fulmini' rimuovendo l'ascia metallica conficcata sul tetto dello stallaggio."
+          },
+          {
+            id: "isolante_petto",
+            slot: "Petto",
+            name: "Tuta Isolante",
+            method: "Sacrario",
+            badge: "Sacrario • Toh Yahsa",
+            region: "Varia / Tutte",
+            location: "Sacrario di Toh Yahsa (Altopiano del Tuono)",
+            desc: "Situato nella regione di Ridgeland (a ovest di Hyrule Centrale). Completa l'enigma dei 4 globi elettrici."
+          },
+          {
+            id: "isolante_gambe",
+            slot: "Gambe",
+            name: "Calzamaglia Isolante",
+            method: "Sacrario",
+            badge: "Sacrario • Qukah Nata",
+            region: "Faron / Firone",
+            location: "Sacrario di Qukah Nata (Collina del Tuono)",
+            desc: "Sali sulla roccia gigante colpita dai fulmini nella foresta di Firone tenendo un oggetto metallico finché non si spezza (quest 'Canto della tempesta')."
+          }
+        ]
+      },
+      {
+        id: "barbaro",
+        name: "Set del Barbaro",
+        effect: "Attacco aumentato",
+        bonus: "Meno vigore per attacchi caricati (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "barbaro_testa",
+            slot: "Testa",
+            name: "Elmo del Barbaro",
+            method: "Sacrario",
+            badge: "Sacrario • Tu Ka'loh",
+            region: "Akkala",
+            location: "Labirinto di Lomei (estremo nord-est)",
+            desc: "Raggiungi il centro del Labirinto di Lomei a nord-est di Akkala ed entra nel sacrario Tu Ka'loh."
+          },
+          {
+            id: "barbaro_petto",
+            slot: "Petto",
+            name: "Spallacci del Barbaro",
+            method: "Sacrario",
+            badge: "Sacrario • Dila Maag",
+            region: "Deserto Gerudo",
+            location: "Labirinto di Lomei Sud (Deserto Gerudo)",
+            desc: "Completa il Labirinto di Lomei Sud nel Deserto Gerudo e apri il forziere nel sacrario Dila Maag."
+          },
+          {
+            id: "barbaro_gambe",
+            slot: "Gambe",
+            name: "Pantaloni del Barbaro",
+            method: "Sacrario",
+            badge: "Sacrario • Qaza Tokki",
+            region: "Terre dei Rito",
+            location: "Labirinto di Lomei Nord (Hebra)",
+            desc: "Completa il Labirinto di Lomei Nord nella neve di Hebra ed entra nel sacrario Qaza Tokki."
+          }
+        ]
+      },
+      {
+        id: "ancestrale",
+        name: "Set Ancestrale",
+        effect: "Resistenza ai Guardiani",
+        bonus: "Attacco aumentato con armi ancestrali/Guardiano (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "ancestrale_testa",
+            slot: "Testa",
+            name: "Elmo Ancestrale",
+            method: "Negozio",
+            badge: "Negozio • 2000 Rupie + mat.",
+            region: "Akkala",
+            location: "Laboratorio di Akkala (Rovella/Robbie)",
+            desc: "Richiede 2000 Rupie, 20 Ingranaggi, 5 Alberi e 3 Nuclei Ancestrali dopo aver acceso la fornace blu."
+          },
+          {
+            id: "ancestrale_petto",
+            slot: "Petto",
+            name: "Corazza Ancestrale",
+            method: "Negozio",
+            badge: "Negozio • 2000 Rupie + mat.",
+            region: "Akkala",
+            location: "Laboratorio di Akkala (Rovella/Robbie)",
+            desc: "Richiede 2000 Rupie, 20 Ingranaggi, 5 Alberi e 3 Nuclei Ancestrali."
+          },
+          {
+            id: "ancestrale_gambe",
+            slot: "Gambe",
+            name: "Schinieri Ancestrali",
+            method: "Negozio",
+            badge: "Negozio • 2000 Rupie + mat.",
+            region: "Akkala",
+            location: "Laboratorio di Akkala (Rovella/Robbie)",
+            desc: "Richiede 2000 Rupie, 20 Ingranaggi, 5 Alberi e 3 Nuclei Ancestrali."
+          }
+        ]
+      },
+      {
+        id: "ombre",
+        name: "Set delle Ombre (Oscuro)",
+        effect: "Estetica Dark Link",
+        bonus: "Velocità notturna aumentata",
+        dlc: false,
+        pieces: [
+          {
+            id: "ombre_testa",
+            slot: "Testa",
+            name: "Cappuccio delle Ombre",
+            method: "Negozio",
+            badge: "Negozio • 1999 Mon",
+            region: "Varia / Tutte",
+            location: "Negozio di Kilton (Mostro)",
+            desc: "Disponibile di notte presso Kilton (dopo aver liberato 4 Colossi Sacri) in cambio di Mon."
+          },
+          {
+            id: "ombre_petto",
+            slot: "Petto",
+            name: "Tunica delle Ombre",
+            method: "Negozio",
+            badge: "Negozio • 999 Mon",
+            region: "Varia / Tutte",
+            location: "Negozio di Kilton (Mostro)",
+            desc: "In vendita presso la mongolfiera di Kilton fuori dai principali villaggi durante la notte."
+          },
+          {
+            id: "ombre_gambe",
+            slot: "Gambe",
+            name: "Pantaloni delle Ombre",
+            method: "Negozio",
+            badge: "Negozio • 999 Mon",
+            region: "Varia / Tutte",
+            location: "Negozio di Kilton (Mostro)",
+            desc: "Acquistabile da Kilton scambiando parti di mostri per valuta Mon."
+          }
+        ]
+      },
+      {
+        id: "luminoso",
+        name: "Set Luminoso",
+        effect: "Bagliore al buio",
+        bonus: "Travestimento scheletro + attacco ossa (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "luminoso_testa",
+            slot: "Testa",
+            name: "Maschera Luminosa",
+            method: "Negozio",
+            badge: "Negozio • 800 Rupie + 10 Gemme",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo",
+            desc: "In vendita nel Club Segreto alla Cittadella Gerudo (richiede 800 Rupie e 10 Gemme Notturne)."
+          },
+          {
+            id: "luminoso_petto",
+            slot: "Petto",
+            name: "Tuta Luminosa",
+            method: "Negozio",
+            badge: "Negozio • 800 Rupie + 10 Gemme",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo",
+            desc: "Richiede 800 Rupie e 10 Gemme Notturne presso il Club Segreto Gerudo."
+          },
+          {
+            id: "luminoso_gambe",
+            slot: "Gambe",
+            name: "Calzamaglia Luminosa",
+            method: "Negozio",
+            badge: "Negozio • 800 Rupie + 10 Gemme",
+            region: "Deserto Gerudo",
+            location: "Club Segreto Gerudo",
+            desc: "Richiede 800 Rupie e 10 Gemme Notturne presso il Club Segreto Gerudo."
+          }
+        ]
+      },
+      {
+        id: "selvagge",
+        name: "Set delle Terre Selvagge",
+        effect: "Ricompensa completamento 120 Sacrari",
+        bonus: "Raggio della Spada Suprema potenziato (★2)",
+        dlc: false,
+        pieces: [
+          {
+            id: "selvagge_testa",
+            slot: "Testa",
+            name: "Berretto delle Terre Selvagge",
+            method: "Missione (Quest)",
+            badge: "Quest • 120 Sacrari",
+            region: "Terre dei Rito",
+            location: "Tempio Dimenticato (Canyon di Tanagar)",
+            desc: "Dopo aver completato tutti i 120 Sacrari, apri uno dei 3 forzieri apparsi ai piedi della grande statua della Dea."
+          },
+          {
+            id: "selvagge_petto",
+            slot: "Petto",
+            name: "Tunica delle Terre Selvagge",
+            method: "Missione (Quest)",
+            badge: "Quest • 120 Sacrari",
+            region: "Terre dei Rito",
+            location: "Tempio Dimenticato (Canyon di Tanagar)",
+            desc: "Secondo forziere ai piedi della statua della Dea nel Tempio Dimenticato dopo il 120° Sacrario."
+          },
+          {
+            id: "selvagge_gambe",
+            slot: "Gambe",
+            name: "Pantaloni delle Terre Selvagge",
+            method: "Missione (Quest)",
+            badge: "Quest • 120 Sacrari",
+            region: "Terre dei Rito",
+            location: "Tempio Dimenticato (Canyon di Tanagar)",
+            desc: "Terzo forziere ai piedi della statua della Dea nel Tempio Dimenticato dopo il 120° Sacrario."
+          }
+        ]
+      },
+      {
+        id: "dlc_maschere",
+        name: "Maschere Iconiche (DLC)",
+        effect: "Effetti unici da esplorazione e furtività",
+        bonus: "Pezzi singoli DLC",
+        dlc: true,
+        pieces: [
+          {
+            id: "dlc_korogu",
+            slot: "Testa",
+            name: "Maschera Korogu",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Bosco Perduto (foresta di Korogu)",
+            desc: "Segui il sentiero con le torce nel Bosco Perduto finché vedi un albero cavo con un forziere EX nascosto all'interno (vibra vicino ai Korogu)."
+          },
+          {
+            id: "dlc_majora",
+            slot: "Testa",
+            name: "Maschera di Majora",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Rovine della Guarnigione (Lago Kolomo)",
+            desc: "A sud-ovest della Piana di Hyrule, vicino al Lago Kolomo. Usa il Calamite tra le rovine per estrarre il forziere EX (rende amichevoli molti mostri)."
+          },
+          {
+            id: "dlc_midna",
+            slot: "Testa",
+            name: "Elmo di Midna",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Rovine del Tempio dei Saggi",
+            desc: "A nord-est dell'Altopiano delle Origini, nelle rovine sommerse. Usa il Calamite per tirare fuori il forziere EX (resistenza Guardiani)."
+          }
+        ]
+      },
+      {
+        id: "dlc_tingle",
+        name: "Set di Tingle (DLC)",
+        effect: "Spaventa i passanti / Velocità notturna",
+        bonus: "Velocità notturna aumentata",
+        dlc: true,
+        pieces: [
+          {
+            id: "tingle_testa",
+            slot: "Testa",
+            name: "Cappuccio di Tingle",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Piazza Mercantile (sud del Castello di Hyrule)",
+            desc: "Forziere EX seminterrato vicino alle macerie di un carro nella Piazza Mercantile. Usa il Calamite."
+          },
+          {
+            id: "tingle_petto",
+            slot: "Petto",
+            name: "Maglia di Tingle",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Prigione del Castello di Hyrule (Est)",
+            desc: "Sul retro di un piccolo isolotto nelle rovine della Prigione del Castello a ovest dell'arena."
+          },
+          {
+            id: "tingle_gambe",
+            slot: "Gambe",
+            name: "Calzamaglia di Tingle",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Rovine della Guarnigione Mabe",
+            desc: "A est del Castello, tra le rovine della Guarnigione vicino al Guardiano distrutto. Estrai con Calamite."
+          }
+        ]
+      },
+      {
+        id: "dlc_spettro",
+        name: "Set Spettro (DLC)",
+        effect: "Attacco aumentato e alta difesa iniziale",
+        bonus: "Nessuno (non potenziabile)",
+        dlc: true,
+        pieces: [
+          {
+            id: "spettro_testa",
+            slot: "Testa",
+            name: "Elmo Spettro",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Colosseo in Rovina",
+            desc: "Nelle rovine del Colosseo (a nord dell'Altopiano). Estrai il forziere EX nascosto nel terreno a piano terra."
+          },
+          {
+            id: "spettro_petto",
+            slot: "Petto",
+            name: "Corazza Spettro",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Rovine dell'Altare Cerimoniale",
+            desc: "Nelle rovine del santuario cerimoniale sulla sponda del fiume a est del Colosseo."
+          },
+          {
+            id: "spettro_gambe",
+            slot: "Gambe",
+            name: "Schinieri Spettro",
+            method: "Esplorazione / Forziere",
+            badge: "DLC • Forziere",
+            region: "Hyrule Centrale",
+            location: "Rovine della Guarnigione di Hyrule",
+            desc: "Nelle rovine a sud del Castello di Hyrule, nascosto vicino a una vecchia statua/muro (usa Calamite)."
+          }
+        ]
+      }
+    ];
+
+    // Stato dell'applicazione
+    let checkedPieces = {};
+    let state = {
+      search: "",
+      method: "Tutte",
+      region: "Tutte",
+      onlyMissing: false,
+      showDlc: true
+    };
+
+    // Elementi DOM
+    const progressCountEl = document.getElementById("progressCount");
+    const progressPctEl = document.getElementById("progressPct");
+    const progressFillEl = document.getElementById("progressFill");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearch");
+    const methodChips = document.querySelectorAll("#methodChips .chip");
+    const regionSelect = document.getElementById("regionSelect");
+    const missingToggle = document.getElementById("missingToggle");
+    const dlcToggle = document.getElementById("dlcToggle");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const resetProgressBtn = document.getElementById("resetProgressBtn");
+    const setsContainer = document.getElementById("setsContainer");
+
+    // Carica localStorage
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          checkedPieces = JSON.parse(raw) || {};
+        }
+      } catch (e) {
+        checkedPieces = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedPieces));
+      } catch (e) {
+        // Ignora errori storage
+      }
+    }
+
+    // Popola le regioni dinamicamente
+    function populateRegions() {
+      const regions = new Set();
+      ARMOR_SETS.forEach(set => {
+        set.pieces.forEach(p => regions.add(p.region));
+      });
+      Array.from(regions).sort().forEach(reg => {
+        const opt = document.createElement("option");
+        opt.value = reg;
+        opt.textContent = reg;
+        regionSelect.appendChild(opt);
+      });
+    }
+
+    // Aggiorna la barra di progresso globale
+    function updateGlobalProgress() {
+      let total = 0;
+      let obtained = 0;
+
+      ARMOR_SETS.forEach(set => {
+        if (!state.showDlc && set.dlc) return;
+        set.pieces.forEach(p => {
+          total++;
+          if (checkedPieces[p.id]) obtained++;
+        });
+      });
+
+      const pct = total > 0 ? Math.round((obtained / total) * 100) : 0;
+      progressCountEl.textContent = `${obtained} / ${total} pezzi ottenuti`;
+      progressPctEl.textContent = `${pct}% completato`;
+      progressFillEl.style.width = `${pct}%`;
+    }
+
+    // Badge CSS per metodo
+    function getMethodBadgeClass(method, isDlc) {
+      if (isDlc) return "badge-dlc";
+      if (method === "Negozio") return "badge-shop";
+      if (method === "Sacrario") return "badge-shrine";
+      if (method === "Missione (Quest)") return "badge-quest";
+      return "badge-chest";
+    }
+
+    function getMethodIcon(method, isDlc) {
+      if (isDlc) return "✨";
+      if (method === "Negozio") return "🪙";
+      if (method === "Sacrario") return "🔷";
+      if (method === "Missione (Quest)") return "📜";
+      return "🧰";
+    }
+
+    // Render principale
+    function render() {
+      updateGlobalProgress();
+
+      const q = state.search.trim().toLowerCase();
+      let visibleSetsCount = 0;
+      let visiblePiecesCount = 0;
+
+      const htmlParts = [];
+
+      ARMOR_SETS.forEach(set => {
+        // Filtro DLC globale
+        if (!state.showDlc && set.dlc) return;
+
+        // Filtra singoli pezzi del set
+        const filteredPieces = set.pieces.filter(piece => {
+          // Filtro metodo
+          if (state.method === "DLC") {
+            if (!set.dlc) return false;
+          } else if (state.method !== "Tutte") {
+            if (piece.method !== state.method) return false;
+          }
+
+          // Filtro regione
+          if (state.region !== "Tutte" && piece.region !== state.region) {
+            return false;
+          }
+
+          // Filtro solo mancanti
+          if (state.onlyMissing && checkedPieces[piece.id]) {
+            return false;
+          }
+
+          // Ricerca testuale
+          if (q) {
+            const haystack = [
+              set.name,
+              set.effect,
+              set.bonus,
+              piece.name,
+              piece.slot,
+              piece.location,
+              piece.region,
+              piece.desc,
+              piece.badge,
+              piece.method
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+
+          return true;
+        });
+
+        if (filteredPieces.length === 0) return;
+
+        visibleSetsCount++;
+        visiblePiecesCount += filteredPieces.length;
+
+        const setTotal = set.pieces.length;
+        const setObtained = set.pieces.filter(p => checkedPieces[p.id]).length;
+        const isCompleted = setObtained === setTotal;
+
+        const piecesHtml = filteredPieces.map(piece => {
+          const isChecked = !!checkedPieces[piece.id];
+          const badgeClass = getMethodBadgeClass(piece.method, set.dlc);
+          const icon = getMethodIcon(piece.method, set.dlc);
+
+          return `
+            <label class="piece-item ${isChecked ? "checked" : ""}" for="chk_${piece.id}">
+              <span class="checkbox-wrap">
+                <input type="checkbox" id="chk_${piece.id}" data-piece-id="${piece.id}" ${isChecked ? "checked" : ""} />
+                <span class="checkmark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+              </span>
+              <div class="piece-body">
+                <div class="piece-top">
+                  <span class="piece-slot">${piece.slot}</span>
+                  <span class="piece-name">${piece.name}</span>
+                </div>
+                <div class="badges">
+                  <span class="badge ${badgeClass}">${icon} ${piece.badge}</span>
+                  <span class="badge badge-region">📍 ${piece.region}</span>
+                </div>
+                <div class="piece-location">${piece.location}</div>
+                <p class="piece-desc">${piece.desc}</p>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        htmlParts.push(`
+          <article class="set-card ${isCompleted ? "completed" : ""} ${set.dlc ? "is-dlc" : ""}">
+            <div class="set-header">
+              <div class="set-title-wrap">
+                <div class="set-name-row">
+                  <h2 class="set-name">${set.name}</h2>
+                  ${set.dlc ? `<span class="badge badge-dlc" style="padding:2px 7px;">DLC</span>` : ""}
+                </div>
+                <div class="set-meta">
+                  <span><strong>Effetto:</strong> ${set.effect}</span>
+                  <span><strong>Bonus set:</strong> ${set.bonus}</span>
+                </div>
+              </div>
+              <span class="set-count-badge">${setObtained} / ${setTotal}</span>
+            </div>
+            <div class="pieces-list">
+              ${piecesHtml}
+            </div>
+          </article>
+        `);
+      });
+
+      if (htmlParts.length === 0) {
+        setsContainer.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:2rem;">🔍</div>
+            <h3>Nessun pezzo trovato</h3>
+            <p>Prova a cambiare la ricerca o ad azzerare i filtri attivi.</p>
+          </div>
+        `;
+      } else {
+        setsContainer.innerHTML = htmlParts.join("");
+      }
+
+      resultsSummary.textContent = `${visibleSetsCount} set • ${visiblePiecesCount} pezzi visualizzati`;
+    }
+
+    // Event Listeners
+    setsContainer.addEventListener("change", (e) => {
+      const target = e.target;
+      if (target && target.matches('input[type="checkbox"][data-piece-id]')) {
+        const id = target.getAttribute("data-piece-id");
+        if (target.checked) {
+          checkedPieces[id] = true;
+        } else {
+          delete checkedPieces[id];
+        }
+        saveProgress();
+        render();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      render();
+    });
+
+    methodChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        methodChips.forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.method = chip.getAttribute("data-method");
+        if (state.method === "DLC" && !state.showDlc) {
+          state.showDlc = true;
+          dlcToggle.classList.add("active");
+          dlcToggle.setAttribute("aria-pressed", "true");
+        }
+        render();
+      });
+    });
+
+    regionSelect.addEventListener("change", (e) => {
+      state.region = e.target.value;
+      render();
+    });
+
+    missingToggle.addEventListener("click", () => {
+      state.onlyMissing = !state.onlyMissing;
+      missingToggle.classList.toggle("active", state.onlyMissing);
+      missingToggle.setAttribute("aria-pressed", String(state.onlyMissing));
+      render();
+    });
+
+    dlcToggle.addEventListener("click", () => {
+      state.showDlc = !state.showDlc;
+      dlcToggle.classList.toggle("active", state.showDlc);
+      dlcToggle.setAttribute("aria-pressed", String(state.showDlc));
+      if (!state.showDlc && state.method === "DLC") {
+        state.method = "Tutte";
+        methodChips.forEach(c => c.classList.toggle("active", c.getAttribute("data-method") === "Tutte"));
+      }
+      render();
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      state = {
+        search: "",
+        method: "Tutte",
+        region: "Tutte",
+        onlyMissing: false,
+        showDlc: true
+      };
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      regionSelect.value = "Tutte";
+      methodChips.forEach(c => c.classList.toggle("active", c.getAttribute("data-method") === "Tutte"));
+      missingToggle.classList.remove("active");
+      missingToggle.setAttribute("aria-pressed", "false");
+      dlcToggle.classList.add("active");
+      dlcToggle.setAttribute("aria-pressed", "true");
+      render();
+    });
+
+    resetProgressBtn.addEventListener("click", () => {
+      checkedPieces = {};
+      saveProgress();
+      render();
+    });
+
+    // Inizializzazione
+    loadProgress();
+    populateRegions();
+    render();
+  </script>
+</body>
+</html>
